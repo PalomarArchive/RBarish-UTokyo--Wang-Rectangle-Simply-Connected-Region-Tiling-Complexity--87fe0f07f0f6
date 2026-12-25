@@ -1,0 +1,356 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "NP-completeness of tiling simply connected regions with five Wang tiles having two colors and with three rectangles"
+  description: >-
+    It is NP-complete to decide whether a finite simply connected region of the square grid can
+    be tiled with a fixed set of five Wang tiles having two colors, or with a fixed set of three
+    rectangles. For every set of fewer Wang tiles, fewer colors, or fewer rectangles, the
+    problem is in P; thus, five Wang tiles, two colors, and three rectangles are the least
+    possible numbers if and only if P ≠ NP. Here, tiles are translated and not rotated, and Wang
+    tiles are unit squares with a color on each side, where neighboring tiles agree on their
+    common side and the input prescribes the colors along the boundary of the region. The
+    hardness results hold for the five Wang tiles 0000, 0010, 1110, 1011, and 0101 (colors on
+    the north, east, south, and west sides) and for the three rectangles 97 × 3, 98 × 2938, and
+    122 × 148. The problem is also in P for every finite set of Wang tiles that show the same
+    color on one of their four sides, and in NP for every finite set of Wang tiles or of
+    rectangles. Both hardness proofs reduce from the feasibility problem of prefix-to-suffix
+    rewriting programs, a problem on binary strings that is introduced for this purpose and
+    proved NP-complete. The results on Wang tiles and on rewriting programs are original to this
+    formalization. The result for three rectangles proves a conjecture of Pak and Yang (2013);
+    Yang and Shen were the first to publish a proof of this conjecture, in a stronger form
+    (arXiv:2612.31055), and the proof formalized here, for other rectangles, was developed
+    independently and concurrently. The result for at most two rectangles is the theorem of
+    Rémila (2005), of which this formalization gives an independent, self-contained proof.
+  authors: ["Robert D. Barish"]
+  responsible_maintainers: ["Robert D. Barish"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "68Q15", "52C20", "05B45", "68Q42", "68V20"]
+
+sources:
+  - title: "Tiling a polygon with two kinds of rectangles"
+    authors: ["Eric Rémila"]
+    id: "doi:10.1007/s00454-005-1173-3"
+    type: "paper"
+    location: "Discrete & Computational Geometry 34(2) (2005), 313-330"
+    relationship: independently-proves
+    note: >-
+      The statement for at most two rectangles is the theorem of this article. This
+      formalization proves it independently, by a self-contained argument, as several steps of
+      the published proof do not appear to hold as stated (based on our best efforts at
+      interpreting the article); the development contains small examples for these steps. The
+      quadratic running time and the connectivity of the set of tilings under local moves
+      stated in the article are neither proved nor refuted.
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of SAT, 3-SAT and their variants (the Cook–Levin theorem) in Lean 4"
+    authors: ["Robert D. Barish"]
+    id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000013&version=2"
+    type: "other"
+    location: "Palomar, PALOMAR-2026-10-02-000013 v2 (2026)"
+    relationship: background
+    note: >-
+      Source of the machine model, the complexity classes, the reduction of every language in
+      NP to formulas given by an occurrence table, and the tools that compile loop programs and
+      bounded checks to polynomial-time machines. Used as a pinned dependency.
+    author_endorsement: "participated"
+  - title: "Tiling simply connected regions with rectangles"
+    authors: ["Igor Pak", "Jed Yang"]
+    id: "doi:10.1016/j.jcta.2013.06.008"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 120(7) (2013), 1804-1816"
+    relationship: background
+    note: "NP-completeness for a fixed set of at most 10^6 rectangles, and the conjecture that three rectangles suffice."
+    author_endorsement: "not-contacted"
+  - title: "Computational Complexity and Decidability of Tileability"
+    authors: ["Jed Yang"]
+    type: "other"
+    location: "PhD thesis, University of California, Los Angeles (2013)"
+    relationship: background
+    note: "Lowers the number of rectangles to 117, by way of a set of 35 Wang tiles."
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of tiling finite simply connected regions with a fixed set of Wang tiles"
+    authors: ["Chao Yang", "Zhujun Zhang"]
+    id: "arXiv:2405.01017"
+    type: "paper"
+    location: "arXiv preprint (2024)"
+    relationship: background
+    note: "Lowers the number of rectangles to 111 and the number of Wang tiles to 23, and asks whether fewer than 23 Wang tiles suffice."
+    author_endorsement: "not-contacted"
+  - title: "NP-completeness of Tiling Simply Connected Regions with Three Rectangles"
+    authors: ["Chao Yang", "Jian Shen"]
+    id: "arXiv:2612.31055"
+    type: "paper"
+    location: "arXiv preprint (December 2026)"
+    relationship: background
+    note: >-
+      The first published proof of the conjecture of Pak and Yang, for the rectangles 26 × 1,
+      30 × 1, and 7 × 2, and even for row-convex regions, by a direct reduction from 3-SAT. The
+      proof for three rectangles in this development, for other rectangles, was developed
+      independently and concurrently; it does not use this preprint and makes no claim of
+      priority over it.
+    author_endorsement: "not-contacted"
+  - title: "Tiling a polygon with rectangles"
+    authors: ["Claire Kenyon", "Richard Kenyon"]
+    id: "doi:10.1109/SFCS.1992.267790"
+    type: "paper"
+    location: "Proceedings of the 33rd Annual Symposium on Foundations of Computer Science (1992), 610-619"
+    relationship: background
+    note: "Two bars on regions without holes; tiling groups as an algorithmic tool."
+    author_endorsement: "not-contacted"
+  - title: "Tiling with polyominoes and combinatorial group theory"
+    authors: ["John H. Conway", "Jeffrey C. Lagarias"]
+    id: "doi:10.1016/0097-3165(90)90057-4"
+    type: "paper"
+    location: "Journal of Combinatorial Theory, Series A 53(2) (1990), 183-208"
+    relationship: background
+    note: "Tiling groups."
+    author_endorsement: "n/a"
+  - title: "Conway's tiling groups"
+    authors: ["William P. Thurston"]
+    id: "doi:10.2307/2324578"
+    type: "paper"
+    location: "The American Mathematical Monthly 97(8) (1990), 757-773"
+    relationship: background
+    note: "Tiling groups and heights."
+    author_endorsement: "n/a"
+  - title: "Tiling figures of the plane with two bars"
+    authors: ["Danièle Beauquier", "Maurice Nivat", "Eric Rémila", "Mike Robson"]
+    id: "doi:10.1016/0925-7721(94)00015-N"
+    type: "paper"
+    location: "Computational Geometry 5(1) (1995), 1-25"
+    relationship: background
+    note: "With holes, two bars already give an NP-complete problem."
+    author_endorsement: "not-contacted"
+  - title: "Formal reductions of the general combinatorial decision problem"
+    authors: ["Emil L. Post"]
+    id: "doi:10.2307/2371809"
+    type: "paper"
+    location: "American Journal of Mathematics 65(2) (1943), 197-215"
+    relationship: background
+    note: "Rules that remove a prefix and append a suffix, the shape of the steps of a rewriting program."
+    author_endorsement: "n/a"
+  - title: "Proving theorems by pattern recognition—II"
+    authors: ["Hao Wang"]
+    type: "paper"
+    location: "Bell System Technical Journal 40(1) (1961)"
+    relationship: background
+    note: "Introduces Wang tiles."
+    author_endorsement: "n/a"
+  - title: "The hardness of solving simple word equations"
+    authors: ["Joel D. Day", "Florin Manea", "Dirk Nowotka"]
+    type: "paper"
+    location: "MFCS 2017"
+    relationship: background
+    note: "Rewriting with programmed rules, a problem similar to the feasibility of rewriting programs; mentioned for comparison only."
+    author_endorsement: "not-contacted"
+  - title: "Random instances of bounded string rewriting are hard"
+    authors: ["Jie Wang"]
+    type: "paper"
+    location: "Journal of Computing and Information 1 (1995)"
+    relationship: background
+    note: "Bounded string rewriting, a problem similar to the feasibility of rewriting programs; mentioned for comparison only."
+    author_endorsement: "not-contacted"
+  - title: "Computers and Intractability: A Guide to the Theory of NP-Completeness"
+    authors: ["Michael R. Garey", "David S. Johnson"]
+    type: "book"
+    location: "W. H. Freeman (1979)"
+    relationship: background
+    note: "Reference for NP-completeness, satisfiability, and bounded Post correspondence."
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://palomar-registry.org/entry?id=PALOMAR-2026-10-02-000013&version=2"
+    relationship: builds-on
+    note: >-
+      The Lean 4 proof of the Cook–Levin theorem, at commit
+      5b2a587059094d045be8e4f718a93ad89fa06005 of
+      https://github.com/RBarish-UTokyo/NPCompleteness-Lean4. The statement file repeats its
+      definitions of machines and complexity classes; the proofs use its formula emitters, its
+      check language and its theorems on polynomial-time machines.
+
+status:
+  scope: >-
+    The results concern binary input words. A region is a nonempty finite set of cells of the
+    square grid such that the set and its complement are connected. A word describes a set of
+    cells by a bitmap: the cell (x, y) with x, y ≥ 1 belongs to the set if the bit at position
+    2((x + y)² + x) is 1, and the odd positions mark colors on the sides of cells. A word
+    belongs to a tiling language only if its set of cells is a region. For Wang tiles, the word
+    must also describe a frame, i.e., mark exactly one color on every side on the boundary of
+    the region; marks on other sides are ignored. The binary variant requires in addition that
+    every color mark of the word, including marks on sides that are not on the boundary, is 0 or
+    1. The rewriting language makes no reference to regions: it consists of the codes of
+    feasible programs, with three bits per step, where a program is feasible if the bits of its
+    append steps can be chosen such that a run from the empty string carries out every step and
+    ends with exactly one bit. The classes P and NP (by polynomial-time verifiers with
+    polynomially bounded certificates) and NP-completeness (by polynomial-time many-one
+    reductions) are those of the author's Lean 4 proof of the Cook–Levin theorem, for
+    deterministic Turing machines with one two-way infinite tape over a four-symbol alphabet;
+    the statement file repeats these definitions word for word. All 11 statements of
+    TilingChallenge.lean are proved (TilingSolution.lean imports the proofs), using only the
+    axioms propext, Quot.sound, and Classical.choice. The results do not cover counting tilings,
+    regions with holes, rotated tiles, or regions given by the corners of their boundary.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+  main_results:
+    - declaration: "Tiling.rewritingFeasibility_np_complete"
+      file: "Tiling/Rewriting/Member.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.rectTiling_inNP"
+      file: "Tiling/Rect/Member.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.wangTiling_inNP"
+      file: "Tiling/Wang/Member.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.threeRectangles_inNP"
+      file: "Tiling/Rect/Three.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.threeRectangles_np_complete"
+      file: "Tiling/Rect3/Final.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.fiveTiles_np_complete"
+      file: "Tiling/Wang/Hard.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.fiveTiles_binary_np_complete"
+      file: "Tiling/Wang/Hard.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.rectTiling_inP_of_length_le_two"
+      file: "Tiling/Rect2/AtMostTwo.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.wangTiling_inP_of_length_le_four"
+      file: "Tiling/Wang4/AtMostFour.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.wangTiling_inP_of_constant_side"
+      file: "Tiling/Wang4/AtMostFour.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "Tiling.leastPossible"
+      file: "Tiling/Least.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Anthropic Claude Opus 5.5"
+        - "Anthropic Claude Opus 5.6"
+        - "Anthropic Claude Fable 5.2"
+        - "OpenAI GPT-6.2 Astra"
+        - "OpenAI GPT-6.3 Astra"
+      tool_setup: >-
+        Lean 4 built with lake, with the Cook–Levin development as a pinned dependency;
+        Comparator with the Lean kernel and NanoDa, and the kernel con-ron on the export of the
+        solution that Comparator checks.
+  notes: >-
+    Robert D. Barish designed the reduction and the methodology of the proof and directed the
+    project. For both Wang tiles and rectangles, the number of tiles was reduced in
+    collaboration with GPT-6.2 Astra and GPT-6.3 Astra (OpenAI) and with Claude Opus 5.5, Claude
+    Opus 5.6, and Claude Fable 5.2 (Anthropic). The adaptation of the reduction to three
+    rectangles was designed by the author in collaboration with the same programs, and
+    simplified over repeated rounds of Lean verification. Claude Opus 5.5, Claude Opus 5.6, and
+    Claude Fable 5.2 assisted in the Lean 4 formalization under the direction of the author, and
+    every proof in it is checked by the Lean kernel. The documentation, including the README,
+    its pictures, and the video, was prepared with the assistance of Claude Opus 5.5, Claude
+    Opus 5.6, and Claude Fable 5.2 at the request of the author.
+
+fidelity:
+  divergences: >-
+    The hardness proofs start from an arbitrary language in NP, through the occurrence table of
+    the tableau formula of its verifier, rather than from 3-SAT; the program of a 3-SAT formula
+    is verified separately and is not used by the compared theorems. Programs are coded with
+    three bits per step. The certificates of the verifiers are a run of the program and
+    cell-by-cell descriptions of a region and of a tiling. The marks of a frame use the
+    positions 2 p + 1 with p = pair (pair x y) (pair d k) for the cell (x, y), the side d
+    numbered 0 to 3 and the color k, where pair a b = (a + b)² + a; the language requires
+    exactly one marked color on every boundary edge. A tiling by rectangles is a list of placed
+    rectangles, and sizes with a side of length zero place no cells. In the reduction to the
+    five Wang tiles, bits travel from west to east and a column of tiles acts on a word; the
+    accompanying video draws the tiles reflected along their diagonal, so that rows act on
+    words. A duplicating step is followed at once by rotations that bring the stored pair to the
+    left end, by the gadget that takes it apart, and by one full turn of rotations.
+
+review:
+  status: "unchecked"
+  notes: >-
+    Machine checks: the Lean kernel checks every proof; Comparator, with the Lean kernel and
+    with NanoDa, accepts the solution against the statement file TilingChallenge.lean, whose
+    eleven theorems are proved with exactly the same statements; the kernel con-ron accepts the
+    export of the solution that Comparator checks (31,578 declarations); the proofs use no
+    axioms other than propext, Classical.choice and Quot.sound, and no sorry, native_decide,
+    implemented_by or custom axiom occurs in the development. The definitions in the statement
+    file are copied verbatim from the library and from the pinned Cook–Levin development. The
+    Lean development and its documentation were written with AI assistance under the direction
+    of the author; no human review of the formal statements is recorded here.
+
+alignment:
+  namespace: "Tiling"
+  statements:
+    - source: "original result: the feasibility problem of prefix-to-suffix rewriting programs is NP-complete"
+      lean: "Tiling.rewritingFeasibility_np_complete"
+      module: "Tiling.Rewriting.Member"
+      status: "proved"
+      note: "NPComplete RewritingFeasibility; the language is the set of three-bit-per-step codes of feasible programs."
+    - source: "original result: for every finite set of rectangles the tiling problem is in NP"
+      lean: "Tiling.rectTiling_inNP"
+      module: "Tiling.Rect.Member"
+      status: "proved"
+      note: "InNP (RectTiling sizes) for every list of sizes; includes the decision whether the word describes a region."
+    - source: "original result: for every finite set of Wang tiles the tiling problem on framed regions is in NP"
+      lean: "Tiling.wangTiling_inNP"
+      module: "Tiling.Wang.Member"
+      status: "proved"
+      note: "InNP (WangTiling T) for every list of tiles; includes the decisions whether the word describes a region and a frame."
+    - source: "original result: the problem for the three rectangles is in NP"
+      lean: "Tiling.threeRectangles_inNP"
+      module: "Tiling.Rect.Three"
+      status: "proved"
+      note: "InNP (RectTiling threeRectangles)."
+    - source: "the conjecture of Pak and Yang, proved independently of the first published proof by Yang and Shen: the tiling problem on regions for the three rectangles is NP-complete"
+      lean: "Tiling.threeRectangles_np_complete"
+      module: "Tiling.Rect3.Final"
+      status: "proved"
+      note: "NPComplete (RectTiling threeRectangles) for the rectangles 97 × 3, 98 × 2938, and 122 × 148 (width × height)."
+    - source: "original result: the tiling problem on framed regions for the five Wang tiles is NP-complete"
+      lean: "Tiling.fiveTiles_np_complete"
+      module: "Tiling.Wang.Hard"
+      status: "proved"
+      note: "NPComplete (WangTiling fiveTiles) for the tiles 0000, 0010, 1110, 1011, and 0101."
+    - source: "original result: the same, for words whose color marks are all 0 or 1"
+      lean: "Tiling.fiveTiles_binary_np_complete"
+      module: "Tiling.Wang.Hard"
+      status: "proved"
+      note: "NPComplete (WangTilingBinary fiveTiles): the words of WangTiling fiveTiles all of whose color marks, including marks away from the boundary, are 0 or 1."
+    - source: "Rémila (2005): at most two rectangles give a problem in P, proved independently by a self-contained argument"
+      lean: "Tiling.rectTiling_inP_of_length_le_two"
+      module: "Tiling.Rect2.AtMostTwo"
+      status: "proved"
+      note: "InP (RectTiling sizes) for every list of at most two sizes."
+    - source: "original result: at most four Wang tiles give a problem in P"
+      lean: "Tiling.wangTiling_inP_of_length_le_four"
+      module: "Tiling.Wang4.AtMostFour"
+      status: "proved"
+      note: "InP (WangTiling T) for every list T of at most four Wang tiles, with any colors."
+    - source: "original result: Wang tiles with a constant side give a problem in P"
+      lean: "Tiling.wangTiling_inP_of_constant_side"
+      module: "Tiling.Wang4.AtMostFour"
+      status: "proved"
+      note: "InP (WangTiling T) for every list T of Wang tiles that show the same color on one side."
+    - source: "original result: the numbers three, five, and two are least possible if and only if P ≠ NP"
+      lean: "Tiling.leastPossible"
+      module: "Tiling.Least"
+      status: "proved"
+      note: "The three equivalences with ¬ PEqualsNP for rectangles, Wang tiles, and colors."

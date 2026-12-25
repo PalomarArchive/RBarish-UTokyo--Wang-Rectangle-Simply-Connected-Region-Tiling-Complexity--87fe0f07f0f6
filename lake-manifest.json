@@ -1,0 +1,16 @@
+{"version": "1.2.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"url": "https://github.com/RBarish-UTokyo/NPCompleteness-Lean4.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "5b2a587059094d045be8e4f718a93ad89fa06005",
+   "name": "«np-completeness»",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "5b2a587059094d045be8e4f718a93ad89fa06005",
+   "inherited": false,
+   "configFile": "lakefile.toml"}],
+ "name": "tiling",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

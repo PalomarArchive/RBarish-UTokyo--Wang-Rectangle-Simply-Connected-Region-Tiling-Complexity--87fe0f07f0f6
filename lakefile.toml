@@ -1,0 +1,17 @@
+name = "tiling"
+version = "0.1.0"
+defaultTargets = ["Tiling", "TilingSolution"]
+
+[[require]]
+name = "np-completeness"
+git = "https://github.com/RBarish-UTokyo/NPCompleteness-Lean4.git"
+rev = "5b2a587059094d045be8e4f718a93ad89fa06005"
+
+[[lean_lib]]
+name = "Tiling"
+
+[[lean_lib]]
+name = "TilingChallenge"
+
+[[lean_lib]]
+name = "TilingSolution"

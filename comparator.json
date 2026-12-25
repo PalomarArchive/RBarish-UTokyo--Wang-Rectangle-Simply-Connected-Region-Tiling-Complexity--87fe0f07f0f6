@@ -1,0 +1,24 @@
+{
+  "challenge_module": "TilingChallenge",
+  "solution_module": "TilingSolution",
+  "theorem_names": [
+    "Tiling.rewritingFeasibility_np_complete",
+    "Tiling.rectTiling_inNP",
+    "Tiling.wangTiling_inNP",
+    "Tiling.threeRectangles_inNP",
+    "Tiling.threeRectangles_np_complete",
+    "Tiling.fiveTiles_np_complete",
+    "Tiling.fiveTiles_binary_np_complete",
+    "Tiling.rectTiling_inP_of_length_le_two",
+    "Tiling.wangTiling_inP_of_length_le_four",
+    "Tiling.wangTiling_inP_of_constant_side",
+    "Tiling.leastPossible"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
